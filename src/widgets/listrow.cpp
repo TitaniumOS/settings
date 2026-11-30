@@ -21,7 +21,7 @@
 #include "widgets/card.h"
 #include "widgets/metrics.h"
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 namespace settings {
 

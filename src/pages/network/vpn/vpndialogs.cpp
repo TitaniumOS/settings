@@ -24,10 +24,10 @@
 #include "widgets/sections.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
+using namespace titanium::ui;
+using titanium::i18n::format;
+using titanium::i18n::tr;
+namespace nm = titanium::networkmanager;
 
 namespace settings::network {
 

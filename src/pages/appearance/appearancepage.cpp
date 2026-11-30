@@ -7,7 +7,7 @@
 #include <functional>
 
 #include "base/i18n.h"
-#include "cutefish/appearance/appearance.h"
+#include "titanium/appearance/appearance.h"
 #include "ui/icon.h"
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
@@ -24,9 +24,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::appearance::Appearance;
-using cutefish::i18n::tr;
+using namespace titanium::ui;
+using titanium::appearance::Appearance;
+using titanium::i18n::tr;
 
 namespace settings {
 
@@ -254,7 +254,7 @@ private:
     }
 
     Appearance m_appearance;
-    cutefish::base::Subscription m_subscription;
+    titanium::base::Subscription m_subscription;
     ImageSelectionItem* m_light;
     ImageSelectionItem* m_dark;
     ImageSelectionItem* m_auto;

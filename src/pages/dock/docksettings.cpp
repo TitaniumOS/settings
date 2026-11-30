@@ -9,14 +9,14 @@
 #include "base/paths.h"
 #include "base/settings.h"
 
-using namespace cutefish::base;
+using namespace titanium::base;
 
 namespace settings {
 
 DockSettings::DockSettings()
-    : m_dock(dbus::Connection::session(), "org.cutefish.Dock", "/Dock", "org.cutefish.Dock")
+    : m_dock(dbus::Connection::session(), "org.titanium.Dock", "/Dock", "org.titanium.Dock")
 {
-    const Settings shell(paths::cutefishConfig("shell"));
+    const Settings shell(paths::titaniumConfig("shell"));
     m_iconSize = int(shell.intValue("Dock/IconSize"));
     m_direction = int(shell.intValue("Dock/Direction"));
     m_visibility = int(shell.intValue("Dock/Visibility"));

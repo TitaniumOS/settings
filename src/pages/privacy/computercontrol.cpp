@@ -5,12 +5,12 @@
 
 #include <cstdio>
 
-using namespace cutefish::base;
+using namespace titanium::base;
 
 namespace settings {
 
-static constexpr const char* kService = "org.cutefish.ComputerControl1";
-static constexpr const char* kPath = "/org/cutefish/ComputerControl1";
+static constexpr const char* kService = "org.titanium.ComputerControl1";
+static constexpr const char* kPath = "/org/titanium/ComputerControl1";
 
 static std::vector<ComputerControl::App> appsOf(const dbus::Reply& reply)
 {

@@ -8,19 +8,19 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace cutefish::timedate {
+namespace titanium::timedate {
 class TimeDate;
 }
 
 namespace settings {
 
 // Network time, through timedated, and the session's 24-hour clock, which
-// cutefish-services keeps with the region.
+// titanium-services keeps with the region.
 class TimeSettings
 {
 public:
-    // `configPath` is cutefish-services' settings.
-    explicit TimeSettings(cutefish::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
+    // `configPath` is titanium-services' settings.
+    explicit TimeSettings(titanium::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
 
     bool useNtp() const { return m_useNtp; }
     // Shows at once; a refused or cancelled password puts it back.
@@ -34,15 +34,15 @@ public:
 
     static std::string defaultConfigPath();
 
-    cutefish::base::Signal<> useNtpChanged;
-    cutefish::base::Signal<> twentyFourChanged;
+    titanium::base::Signal<> useNtpChanged;
+    titanium::base::Signal<> twentyFourChanged;
 
 private:
-    cutefish::timedate::TimeDate& m_timeDate;
-    cutefish::base::Subscription m_timeDateChanged;
+    titanium::timedate::TimeDate& m_timeDate;
+    titanium::base::Subscription m_timeDateChanged;
     std::string m_configPath;
-    cutefish::base::dbus::Proxy m_service;
-    cutefish::base::dbus::Match m_changedMatch;
+    titanium::base::dbus::Proxy m_service;
+    titanium::base::dbus::Match m_changedMatch;
     bool m_canNtp;
     bool m_useNtp;
     bool m_twentyFour;

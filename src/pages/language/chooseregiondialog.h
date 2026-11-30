@@ -10,7 +10,7 @@
 #include "base/timer.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class ColumnLayout;
 class DialogButton;
 class Label;
@@ -35,13 +35,13 @@ private:
     void select(const std::string& code);
 
     Region& m_region;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
-    cutefish::base::Timer m_searchTimer;
+    std::vector<titanium::base::Subscription> m_subscriptions;
+    titanium::base::Timer m_searchTimer;
     SearchField* m_search;
-    cutefish::ui::ScrollView* m_scroll;
-    cutefish::ui::ColumnLayout* m_rows;
-    cutefish::ui::Label* m_empty;
-    cutefish::ui::DialogButton* m_choose;
+    titanium::ui::ScrollView* m_scroll;
+    titanium::ui::ColumnLayout* m_rows;
+    titanium::ui::Label* m_empty;
+    titanium::ui::DialogButton* m_choose;
     std::string m_selectedCode;
     bool m_revealSelection = true;
 };

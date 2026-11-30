@@ -1,2 +1,2 @@
-find_package(CutefishClients REQUIRED COMPONENTS fprint)
-target_link_libraries(settings-core PUBLIC Cutefish::FprintClient)
+find_package(TitaniumClients REQUIRED COMPONENTS fprint)
+target_link_libraries(settings-core PUBLIC Titanium::FprintClient)

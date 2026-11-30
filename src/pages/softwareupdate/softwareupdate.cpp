@@ -6,13 +6,13 @@
 #include <cstdint>
 #include <tuple>
 
-using namespace cutefish::base;
+using namespace titanium::base;
 
 namespace settings {
 
-static constexpr const char* kService = "org.cutefish.Services";
-static constexpr const char* kPath = "/org/cutefish/Services/SoftwareUpdate";
-static constexpr const char* kInterface = "org.cutefish.Services.SoftwareUpdate";
+static constexpr const char* kService = "org.titanium.Services";
+static constexpr const char* kPath = "/org/titanium/Services/SoftwareUpdate";
+static constexpr const char* kInterface = "org.titanium.Services.SoftwareUpdate";
 
 static dbus::Connection* s_packageKitBus = nullptr;
 

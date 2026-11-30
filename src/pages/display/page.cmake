@@ -1,2 +1,2 @@
-find_package(CutefishClients REQUIRED COMPONENTS display)
-target_link_libraries(settings-core PUBLIC Cutefish::DisplayClient)
+find_package(TitaniumClients REQUIRED COMPONENTS display)
+target_link_libraries(settings-core PUBLIC Titanium::DisplayClient)

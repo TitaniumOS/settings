@@ -4,24 +4,24 @@
 #include "pages/datetime/time.h"
 
 #include "base/paths.h"
-#include "cutefish/timedate/time_date.h"
+#include "titanium/timedate/time_date.h"
 #include "pages/language/region.h"
 
-using namespace cutefish;
-using namespace cutefish::base;
+using namespace titanium;
+using namespace titanium::base;
 
 namespace settings {
 
 std::string TimeSettings::defaultConfigPath()
 {
-    return paths::cutefishConfig("services");
+    return paths::titaniumConfig("services");
 }
 
 TimeSettings::TimeSettings(timedate::TimeDate& timeDate, std::string configPath)
     : m_timeDate(timeDate)
     , m_configPath(std::move(configPath))
-    , m_service(dbus::Connection::session(), "org.cutefish.Services", "/org/cutefish/Services/Language",
-                "org.cutefish.Services.Language")
+    , m_service(dbus::Connection::session(), "org.titanium.Services", "/org/titanium/Services/Language",
+                "org.titanium.Services.Language")
     , m_canNtp(timeDate.canNtp())
     , m_useNtp(timeDate.ntp())
 {

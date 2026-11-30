@@ -25,8 +25,8 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
+using namespace titanium::ui;
+using titanium::i18n::tr;
 
 namespace settings {
 

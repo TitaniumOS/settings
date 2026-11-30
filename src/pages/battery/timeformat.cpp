@@ -5,7 +5,7 @@
 
 #include "base/locale.h"
 
-using namespace cutefish::base;
+using namespace titanium::base;
 
 namespace settings::timeformat {
 

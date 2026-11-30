@@ -7,10 +7,10 @@
 #include <string>
 
 #include "base/signal.h"
-#include "cutefish/fprint/fingerprint_reader.h"
+#include "titanium/fprint/fingerprint_reader.h"
 #include "widgets/formdialog.h"
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class Animation;
 class DialogButton;
 class Label;
@@ -28,8 +28,8 @@ class FingerprintView;
 class EnrollDialog : public FormDialog
 {
 public:
-    EnrollDialog(SettingsWindow& parent, cutefish::fprint::Reader& reader,
-                 std::unique_ptr<cutefish::fprint::Enrollment> enrollment);
+    EnrollDialog(SettingsWindow& parent, titanium::fprint::Reader& reader,
+                 std::unique_ptr<titanium::fprint::Enrollment> enrollment);
     ~EnrollDialog() override;
 
 private:
@@ -38,16 +38,16 @@ private:
     void tryAgain();
     void showAction(bool show);
 
-    cutefish::fprint::Reader& m_reader;
-    std::unique_ptr<cutefish::fprint::Enrollment> m_enrollment;
-    cutefish::base::Subscription m_changed;
+    titanium::fprint::Reader& m_reader;
+    std::unique_ptr<titanium::fprint::Enrollment> m_enrollment;
+    titanium::base::Subscription m_changed;
     FingerprintView* m_print;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_detail;
-    cutefish::ui::RowLayout* m_buttons;
-    std::unique_ptr<cutefish::ui::Animation> m_fade;
-    cutefish::ui::DialogButton* m_cancel;
-    cutefish::ui::DialogButton* m_action;
+    titanium::ui::Label* m_title;
+    titanium::ui::Label* m_detail;
+    titanium::ui::RowLayout* m_buttons;
+    std::unique_ptr<titanium::ui::Animation> m_fade;
+    titanium::ui::DialogButton* m_cancel;
+    titanium::ui::DialogButton* m_action;
 };
 
 } // namespace settings

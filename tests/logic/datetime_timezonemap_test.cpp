@@ -9,10 +9,10 @@
 #include <vector>
 
 #include "base/geometry.h"
-#include "cutefish/timedate/time_date.h"
+#include "titanium/timedate/time_date.h"
 #include "pages/datetime/timezonemap.h"
 
-using namespace cutefish;
+using namespace titanium;
 using namespace settings;
 
 namespace {

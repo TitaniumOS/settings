@@ -6,11 +6,11 @@
 #include <algorithm>
 
 #include "base/i18n.h"
-#include "cutefish/networkmanager/types.h"
+#include "titanium/networkmanager/types.h"
 
-using cutefish::i18n::tr;
-namespace nm = cutefish::networkmanager;
-namespace schema = cutefish::networkmanager::vpn::schema;
+using titanium::i18n::tr;
+namespace nm = titanium::networkmanager;
+namespace schema = titanium::networkmanager::vpn::schema;
 
 namespace settings::network {
 

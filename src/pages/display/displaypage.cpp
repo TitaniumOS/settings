@@ -13,8 +13,8 @@
 #include "base/locale.h"
 #include "base/signal.h"
 #include "base/timer.h"
-#include "cutefish/display/night_light.h"
-#include "cutefish/display/screen.h"
+#include "titanium/display/night_light.h"
+#include "titanium/display/screen.h"
 #include "pages/display/brightness.h"
 #include "ui/dialog_window.h"
 #include "ui/label.h"
@@ -34,14 +34,14 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::display;
-using namespace cutefish::ui;
+using namespace titanium;
+using namespace titanium::display;
+using namespace titanium::ui;
 using namespace std::chrono_literals;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
-using cutefish::i18n::trn;
+using titanium::i18n::format;
+using titanium::i18n::tr;
+using titanium::i18n::trc;
+using titanium::i18n::trn;
 
 namespace settings {
 

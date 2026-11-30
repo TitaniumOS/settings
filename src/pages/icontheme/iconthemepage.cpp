@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include "base/i18n.h"
-#include "cutefish/appearance/appearance.h"
+#include "titanium/appearance/appearance.h"
 #include "pages/icontheme/iconthemes.h"
 #include "ui/image_view.h"
 #include "widgets/card.h"
@@ -13,9 +13,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace cutefish::ui;
-using cutefish::appearance::Appearance;
-using cutefish::i18n::tr;
+using namespace titanium::ui;
+using titanium::appearance::Appearance;
+using titanium::i18n::tr;
 
 namespace settings {
 
@@ -85,7 +85,7 @@ private:
     std::string currentTheme() const
     {
         const std::string theme = m_appearance.iconTheme();
-        return theme.empty() ? "Cutefish" : theme;
+        return theme.empty() ? "Titanium" : theme;
     }
 
     void update()
@@ -102,7 +102,7 @@ private:
     }
 
     Appearance m_appearance;
-    cutefish::base::Subscription m_subscription;
+    titanium::base::Subscription m_subscription;
     std::vector<IconTheme> m_themes;
     std::vector<ImageSelectionItem*> m_items;
     // Picked here and not yet reported back by the service.

@@ -9,12 +9,12 @@ namespace settings {
 
 // Choices in cells of one size, as many to a row as fit, each at the cell's
 // left and centred in its height, with some room below the last row.
-class TileGrid : public cutefish::ui::View
+class TileGrid : public titanium::ui::View
 {
 public:
-    TileGrid(cutefish::ui::SizeF cell, double bottomMargin = 0);
+    TileGrid(titanium::ui::SizeF cell, double bottomMargin = 0);
 
-    cutefish::ui::SizeF sizeHint() const override;
+    titanium::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
 
 protected:
@@ -24,7 +24,7 @@ private:
     int columns(double width) const;
     int visibleCount() const;
 
-    cutefish::ui::SizeF m_cell;
+    titanium::ui::SizeF m_cell;
     double m_bottomMargin;
 };
 

@@ -9,8 +9,8 @@
 
 #include "base/i18n.h"
 #include "base/signal.h"
-#include "cutefish/bluez/devices_model.h"
-#include "cutefish/bluez/manager.h"
+#include "titanium/bluez/devices_model.h"
+#include "titanium/bluez/manager.h"
 #include "pages/bluetooth/bluetoothdialogs.h"
 #include "ui/button.h"
 #include "ui/icon.h"
@@ -28,11 +28,11 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace cutefish;
-using namespace cutefish::bluez;
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using namespace titanium;
+using namespace titanium::bluez;
+using namespace titanium::ui;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 namespace settings {
 

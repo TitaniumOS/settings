@@ -7,7 +7,7 @@
 #include "widgets/metrics.h"
 #include "widgets/picture.h"
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 namespace settings {
 
