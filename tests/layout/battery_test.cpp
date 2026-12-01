@@ -9,10 +9,10 @@
 #include <string>
 #include <vector>
 
-#include "pages/battery/historygraph.h"
 #include "pages/battery/timeformat.h"
 #include "pagetest.h"
 #include "ui/label.h"
+#include "ui/theme.h"
 #include "ui/test_input.h"
 #include "ui/window.h"
 #include "window/options.h"
@@ -189,11 +189,13 @@ TEST(BatteryRevealTest, TheCurveDrawsInFromTheLeft)
     const RectF plot = windowRect(window, "graph:plot");
     // The curve's pixels in a column: the line in either of the theme's two
     // curve colours, whatever their saturation -- Silver's graphite line
-    // reads as grey to an eye tuned for saturated accents.
-    auto* graph = settings::testing::findView<HistoryGraph>(settingsWindow->currentPage(), "graph");
-    ASSERT_NE(graph, nullptr);
-    const Color battery = graph->batteryColor();
-    const Color power = graph->powerColor();
+    // reads as grey to an eye tuned for saturated accents. The graph takes
+    // them from the theme like every other view, so the test reads the same
+    // colours off it: the accent, standing in for blue only when a green
+    // accent would hide the plugged-in runs, beside the constant green.
+    const Color power = accent::green;
+    const Color highlight = Theme::current().highlight;
+    const Color battery = highlight == power ? accent::blue : highlight;
     const auto curveAt = [&](const Image& image, double x) {
         int count = 0;
         for (double y = plot.y; y < plot.y + plot.height; y += 1) {
