@@ -32,9 +32,6 @@ namespace settings {
 
 namespace {
 
-constexpr std::array<Color, 7> kAccentColors = {accent::blue, accent::red, accent::green, accent::purple,
-                                                accent::pink, accent::orange, accent::grey};
-
 // Children at their preferred sizes, left to right, with as much of the
 // spacing as the width leaves, down to the minimum.
 class FittingRow : public View
@@ -88,12 +85,13 @@ private:
 
 // One accent colour: a dot, ringed in its own colour while chosen or pressed.
 // The dot is a parallel curve of the ring, so both snap to the same circle
-// and the gap is even all round.
+// and the gap is even all round. Titanium Silver lightens in the dark
+// appearance, so its colour resolves from the index at paint time.
 class AccentSwatch : public View
 {
 public:
-    explicit AccentSwatch(Color color)
-        : m_color(color)
+    explicit AccentSwatch(int index)
+        : m_index(index)
     {
         m_check = addChild<Icon>("check");
     }
@@ -106,6 +104,12 @@ public:
         requestLayout();
         requestPaint();
     }
+
+    // The swatch's colour in the current appearance.
+    Color color() const { return accent::entry(m_index).color(Theme::current().darkMode); }
+
+    // The ink that reads on the swatch's colour.
+    Color foreground() const { return accent::entry(m_index).foreground(Theme::current().darkMode); }
 
     // The ring sits smallSpacing inside the cell, the dot as much inside the ring.
     SizeF sizeHint() const override
@@ -124,7 +128,7 @@ protected:
         const RectF dot = localRect().shrunk(Margins::all(2 * theme.smallSpacing));
         const double size = dot.height * 0.6;
         m_check->setSize(size);
-        m_check->setColor(theme.highlightedText);
+        m_check->setColor(foreground());
         m_check->setVisible(m_checked);
         m_check->setGeometry({dot.x + (dot.width - size) / 2, dot.y + (dot.height - size) / 2, size, size});
     }
@@ -132,12 +136,13 @@ protected:
     void paint(Painter& painter) override
     {
         const Theme& theme = Theme::current();
+        const Color color = this->color();
         const RectF ring = localRect().shrunk(Margins::all(theme.smallSpacing));
         const RoundedShape circle{ring.width / 2, 0, Corners::Circular};
         if (m_checked || m_pressed)
-            painter.drawRoundedRect(ring, circle, Color{0, 0, 0, 0}, 3, m_color.withAlpha(m_pressed ? 0.6 : 0.4));
+            painter.drawRoundedRect(ring, circle, Color{0, 0, 0, 0}, 3, color.withAlpha(m_pressed ? 0.6 : 0.4));
         painter.drawRoundedRect(ring.shrunk(Margins::all(theme.smallSpacing)),
-                                {circle.radius, theme.smallSpacing, Corners::Circular}, m_color);
+                                {circle.radius, theme.smallSpacing, Corners::Circular}, color);
     }
 
     void pointerPress(const PointerEvent& event) override
@@ -159,7 +164,7 @@ protected:
     }
 
 private:
-    Color m_color;
+    int m_index;
     Icon* m_check;
     bool m_checked = false;
     bool m_pressed = false;
@@ -190,9 +195,9 @@ public:
         // on it at the narrowest, the cells overlapping in their margins.
         const double ringMargin = Theme::current().smallSpacing;
         FittingRow* swatches = accentCard->addChild<FittingRow>(0, -ringMargin);
-        for (size_t i = 0; i < kAccentColors.size(); ++i) {
-            AccentSwatch* swatch = swatches->addChild<AccentSwatch>(kAccentColors[i]);
-            swatch->onClicked = [this, i] { m_appearance.setAccentColor(int(i)); };
+        for (int i = 0; i < accent::count; ++i) {
+            AccentSwatch* swatch = swatches->addChild<AccentSwatch>(i);
+            swatch->onClicked = [this, i] { m_appearance.setAccentColor(i); };
             m_swatches.push_back(swatch);
         }
         LayoutHints swatchHints{.fillWidth = true, .minimumWidth = swatches->minimumWidth()};
@@ -247,8 +252,12 @@ private:
         m_light->setChecked(!automatic && !theme.darkMode);
         m_dark->setChecked(!automatic && theme.darkMode);
         m_auto->setChecked(automatic);
+        // The service's index decides; an out-of-range stored value reads as
+        // Titanium Silver, exactly as the theme resolves it.
+        const int stored = m_appearance.accentColor();
+        const int selected = (stored >= 0 && stored < accent::count) ? stored : accent::silver;
         for (size_t i = 0; i < m_swatches.size(); ++i)
-            m_swatches[i]->setChecked(theme.highlight == kAccentColors[i]);
+            m_swatches[i]->setChecked(int(i) == selected);
         m_reduceTransparency->setChecked(m_appearance.reduceTransparency());
         m_coloredWindowControls->setChecked(m_appearance.coloredWindowControls());
     }
