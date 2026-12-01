@@ -15,10 +15,13 @@ TEST(AboutPage, ShowsTheSystemRows)
     Scenario scenario("about");
     TestDriver& driver = scenario.driver;
     EXPECT_TRUE(driver.shows("page:about"));
-    // Version, type, kernel, processor, memory and storage all have values
-    // here; the model row depends on the machine's firmware.
+    // Release, type, kernel, processor, memory and storage all have values
+    // here; the model row depends on the machine's firmware, and the base
+    // system row on the preserved Debian os-release a Titanium installation
+    // carries (this test system has neither).
     const size_t modelRows = settings::about::computerModel().empty() ? 0 : 1;
-    EXPECT_EQ(driver.countShown("about:info"), 6 + modelRows);
+    const size_t baseRows = settings::about::baseSystem().empty() ? 0 : 1;
+    EXPECT_EQ(driver.countShown("about:info"), 6 + modelRows + baseRows);
 }
 
 TEST(AboutPage, EditsTheDeviceName)

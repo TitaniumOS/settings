@@ -75,11 +75,6 @@ msgid "About"
 msgstr "Über"
 
 #: src/pages/about/aboutpage.cpp
-#, python-brace-format
-msgid "Running on {system}"
-msgstr "Läuft unter {system}"
-
-#: src/pages/about/aboutpage.cpp
 msgid "Device name"
 msgstr "Gerätename"
 
@@ -88,8 +83,12 @@ msgid "Model"
 msgstr "Modell"
 
 #: src/pages/about/aboutpage.cpp
-msgid "System version"
-msgstr "Systemversion"
+msgid "Titanium release"
+msgstr "Titanium-Version"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Base system"
+msgstr "Basisssystem"
 
 #: src/pages/about/aboutpage.cpp
 msgid "System type"

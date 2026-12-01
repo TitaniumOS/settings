@@ -75,11 +75,6 @@ msgid "About"
 msgstr "Giới thiệu"
 
 #: src/pages/about/aboutpage.cpp
-#, python-brace-format
-msgid "Running on {system}"
-msgstr "Đang chạy {system}"
-
-#: src/pages/about/aboutpage.cpp
 msgid "Device name"
 msgstr "Tên thiết bị"
 
@@ -88,8 +83,12 @@ msgid "Model"
 msgstr "Kiểu máy"
 
 #: src/pages/about/aboutpage.cpp
-msgid "System version"
-msgstr "Phiên bản hệ thống"
+msgid "Titanium release"
+msgstr "Phiên bản Titanium"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Base system"
+msgstr "Hệ thống cơ sở"
 
 #: src/pages/about/aboutpage.cpp
 msgid "System type"

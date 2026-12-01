@@ -33,6 +33,19 @@ static std::string unquoted(std::string value)
     return result;
 }
 
+static std::string osReleaseField(const std::string& path, const std::string& key)
+{
+    std::ifstream file(path);
+    if (!file)
+        return {};
+    std::string line;
+    while (std::getline(file, line)) {
+        if (line.starts_with(key + "="))
+            return unquoted(line.substr(key.size() + 1));
+    }
+    return {};
+}
+
 static std::string osRelease(const std::string& key)
 {
     for (const char* path : {"/etc/os-release", "/usr/lib/os-release"}) {
@@ -44,6 +57,7 @@ static std::string osRelease(const std::string& key)
             if (line.starts_with(key + "="))
                 return unquoted(line.substr(key.size() + 1));
         }
+        // The first readable file is the one that counts.
         return {};
     }
     return {};
@@ -58,6 +72,36 @@ std::string prettyProductName()
     if (uname(&system) == 0)
         return std::string(system.sysname) + " " + system.release;
     return {};
+}
+
+// Titanium's own os-release fields: the file titanium-release installs is
+// the authority — on a system installed from an older image, /etc/os-release
+// can still be the base snapshot live-build's bootstrap left there, which
+// says nothing about Titanium.
+static std::string titaniumOsRelease(const std::string& key)
+{
+    for (const char* path : {"/usr/lib/os-release", "/etc/os-release"}) {
+        const std::string value = osReleaseField(path, key);
+        if (!value.empty())
+            return value;
+    }
+    return {};
+}
+
+std::string titaniumRelease()
+{
+    std::string version = titaniumOsRelease("VERSION");
+    if (!version.empty())
+        return version;
+    return titaniumOsRelease("PRETTY_NAME");
+}
+
+std::string baseSystem()
+{
+    // The Debian os-release that titanium-release's dpkg diversion keeps
+    // beside Titanium's own. Only this file says what the base is; without
+    // it there is nothing honest to show.
+    return osReleaseField("/usr/lib/os-release.debian", "PRETTY_NAME");
 }
 
 static std::string firmwareString(const char* path)

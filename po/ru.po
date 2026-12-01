@@ -75,11 +75,6 @@ msgid "About"
 msgstr "О системе"
 
 #: src/pages/about/aboutpage.cpp
-#, python-brace-format
-msgid "Running on {system}"
-msgstr "Работает на {system}"
-
-#: src/pages/about/aboutpage.cpp
 msgid "Device name"
 msgstr "Имя устройства"
 
@@ -88,8 +83,12 @@ msgid "Model"
 msgstr "Модель"
 
 #: src/pages/about/aboutpage.cpp
-msgid "System version"
-msgstr "Версия системы"
+msgid "Titanium release"
+msgstr "Версия Titanium"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Base system"
+msgstr "Базовая система"
 
 #: src/pages/about/aboutpage.cpp
 msgid "System type"

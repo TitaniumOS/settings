@@ -75,11 +75,6 @@ msgid "About"
 msgstr "Perihal"
 
 #: src/pages/about/aboutpage.cpp
-#, python-brace-format
-msgid "Running on {system}"
-msgstr "Berjalan pada {system}"
-
-#: src/pages/about/aboutpage.cpp
 msgid "Device name"
 msgstr "Nama peranti"
 
@@ -88,8 +83,12 @@ msgid "Model"
 msgstr "Model"
 
 #: src/pages/about/aboutpage.cpp
-msgid "System version"
-msgstr "Versi sistem"
+msgid "Titanium release"
+msgstr "Versi Titanium"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Base system"
+msgstr "Sistem asas"
 
 #: src/pages/about/aboutpage.cpp
 msgid "System type"

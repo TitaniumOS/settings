@@ -19,7 +19,6 @@
 #include "window/settingswindow.h"
 
 using namespace titanium::ui;
-using titanium::i18n::format;
 using titanium::i18n::tr;
 
 namespace settings {
@@ -36,23 +35,18 @@ public:
         : Page(window, tr("About"))
     {
         // A nested layout never grows past its children's width, so it is
-        // centred itself rather than filled.
+        // centred itself rather than filled. The wordmark already reads
+        // "Titanium", so nothing under it repeats the name; the release and
+        // base rows carry the identity.
         ColumnLayout* brand = content()->addChild<ColumnLayout>();
         brand->setSpacing(metrics::s);
         LayoutHints brandHints{.horizontalAlignment = Alignment::Center};
         brandHints.margins.top = metrics::l;
         brand->setLayoutHints(brandHints);
-        Picture* logo = brand->addChild<Picture>(dataPath("images/logo.svg"));
-        logo->setLayoutHints({.preferredWidth = 140, .preferredHeight = 72,
-                              .horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        Label* name = brand->addChild<Label>("Titanium");
-        name->setFontSize(metrics::points(22));
-        name->setWeight(700);
-        name->setColor(Color::rgb(0x3385FF));
-        name->setLayoutHints({.horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        m_runningOn = brand->addChild<Label>(
-                format(tr("Running on {system}"), {{"system", about::prettyProductName()}}));
-        m_runningOn->setLayoutHints({.horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
+        Picture* wordmark = brand->addChild<Picture>(wordmarkPath());
+        wordmark->setLayoutHints({.preferredWidth = 200, .preferredHeight = 28,
+                                  .horizontalAlignment = Alignment::Center,
+                                  .verticalAlignment = Alignment::Start});
 
         Card* card = content()->addChild<Card>(Card::Style::List);
         ListRow* nameRow = card->addChild<ListRow>(tr("Device name"));
@@ -96,7 +90,11 @@ public:
         const std::string model = about::computerModel();
         if (!model.empty())
             card->addChild<InfoRow>(tr("Model"), model)->setName("about:info");
-        card->addChild<InfoRow>(tr("System version"), about::prettyProductName())->setName("about:info");
+        card->addChild<InfoRow>(tr("Titanium release"), about::titaniumRelease())->setName("about:info");
+        // Only the preserved Debian os-release can say what the base is; a
+        // system without it shows no invented value.
+        if (const std::string base = about::baseSystem(); !base.empty())
+            card->addChild<InfoRow>(tr("Base system"), base)->setName("about:info");
         card->addChild<InfoRow>(tr("System type"), about::architecture())->setName("about:info");
         card->addChild<InfoRow>(tr("Kernel version"), about::kernelVersion())->setName("about:info");
         card->addChild<InfoRow>(tr("Processor"), about::processor())->setName("about:info");
@@ -112,7 +110,6 @@ public:
 protected:
     void layout() override
     {
-        m_runningOn->setColor(Theme::current().disabledText);
         // As wide as an InfoRow's value may grow, and as tall as a row
         // leaves, so the name sits where the values do; a right-aligned field
         // keeps 1.5 px past its text for the caret.
@@ -129,7 +126,6 @@ protected:
 
 private:
     DeviceName m_deviceName;
-    Label* m_runningOn;
     ListRow* m_nameRow;
     TextField* m_name;
     bool m_selectOnFinish = false;

@@ -75,11 +75,6 @@ msgid "About"
 msgstr "Hakkında"
 
 #: src/pages/about/aboutpage.cpp
-#, python-brace-format
-msgid "Running on {system}"
-msgstr "{system} üzerinde çalışıyor"
-
-#: src/pages/about/aboutpage.cpp
 msgid "Device name"
 msgstr "Aygıt adı"
 
@@ -88,8 +83,12 @@ msgid "Model"
 msgstr "Model"
 
 #: src/pages/about/aboutpage.cpp
-msgid "System version"
-msgstr "Sistem sürümü"
+msgid "Titanium release"
+msgstr "Titanium sürümü"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Base system"
+msgstr "Temel sistem"
 
 #: src/pages/about/aboutpage.cpp
 msgid "System type"
