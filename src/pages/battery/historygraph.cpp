@@ -228,6 +228,7 @@ private:
 
 HistoryGraph::HistoryGraph()
 {
+    setName("graph");
     m_digits = addChild<Label>("0123456789");
     m_maximumLabel = addChild<Label>();
     m_timeLabel = addChild<Label>();

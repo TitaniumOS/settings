@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "pages/battery/historygraph.h"
 #include "pages/battery/timeformat.h"
 #include "pagetest.h"
 #include "ui/label.h"
@@ -186,13 +187,22 @@ TEST(BatteryRevealTest, TheCurveDrawsInFromTheLeft)
     TestInput::presentFrame(window, 1000000);
     TestInput::presentFrame(window, 2000000);
     const RectF plot = windowRect(window, "graph:plot");
-    // The curve's pixels in a column: the line in either colour, against the
-    // grey and white of the card and the grid.
+    // The curve's pixels in a column: the line in either of the theme's two
+    // curve colours, whatever their saturation -- Silver's graphite line
+    // reads as grey to an eye tuned for saturated accents.
+    auto* graph = findView<HistoryGraph>(settingsWindow->currentPage(), "graph");
+    ASSERT_NE(graph, nullptr);
+    const Color battery = graph->batteryColor();
+    const Color power = graph->powerColor();
     const auto curveAt = [&](const Image& image, double x) {
         int count = 0;
         for (double y = plot.y; y < plot.y + plot.height; y += 1) {
             const Color pixel = image.pixel(int(x * 1.5), int(y * 1.5));
-            if (std::max({pixel.r, pixel.g, pixel.b}) - std::min({pixel.r, pixel.g, pixel.b}) > 60)
+            const int batteryDistance = std::abs(pixel.r - battery.r) + std::abs(pixel.g - battery.g)
+                                        + std::abs(pixel.b - battery.b);
+            const int powerDistance = std::abs(pixel.r - power.r) + std::abs(pixel.g - power.g)
+                                      + std::abs(pixel.b - power.b);
+            if (batteryDistance < 90 || powerDistance < 90)
                 ++count;
         }
         return count;
