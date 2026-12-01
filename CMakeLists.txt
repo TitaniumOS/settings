@@ -131,6 +131,13 @@ install(FILES
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
 
+# The application's AppStream metainfo, so the software catalog
+# (the App Store) describes it.
+install(FILES
+    org.titanium.settings.metainfo.xml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo
+)
+
 install(FILES
     src/datetime/60-titanium-datetime.rules
     src/about/60-titanium-device-name.rules
