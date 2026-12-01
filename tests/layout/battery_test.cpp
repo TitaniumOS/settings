@@ -190,7 +190,7 @@ TEST(BatteryRevealTest, TheCurveDrawsInFromTheLeft)
     // The curve's pixels in a column: the line in either of the theme's two
     // curve colours, whatever their saturation -- Silver's graphite line
     // reads as grey to an eye tuned for saturated accents.
-    auto* graph = findView<HistoryGraph>(settingsWindow->currentPage(), "graph");
+    auto* graph = settings::testing::findView<HistoryGraph>(settingsWindow->currentPage(), "graph");
     ASSERT_NE(graph, nullptr);
     const Color battery = graph->batteryColor();
     const Color power = graph->powerColor();
